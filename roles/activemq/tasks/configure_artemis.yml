@@ -15,7 +15,7 @@
       - "--message-load-balancing {{ activemq_cluster_lb_policy }}"
       - "--failover-on-shutdown"
   when: activemq_ha_enabled or activemq_cluster_enabled
-  no_log: "{{ not ansible_check_mode }}"
+  no_log: "{{ activemq_no_log }}"
 
 - name: Enable static clustering
   ansible.builtin.set_fact:
@@ -35,7 +35,7 @@
       - "--user {{ activemq_instance_username }}"
       - "--password {{ activemq_instance_password }}"
   when: not activemq_instance_anonymous
-  no_log: "{{ not ansible_check_mode }}"
+  no_log: "{{ activemq_no_log }}"
 
 - name: Disable security
   ansible.builtin.set_fact:
@@ -45,7 +45,7 @@
       - "--user {{ activemq_instance_username }}"
       - "--password {{ activemq_instance_password }}"
   when: activemq_instance_anonymous
-  no_log: "{{ not ansible_check_mode }}"
+  no_log: "{{ activemq_no_log }}"
 
 - name: Set address broker accepts connections on
   ansible.builtin.set_fact:
@@ -151,7 +151,7 @@
       - "--ssl-key {{ activemq_tls_keystore_dest }}"
       - "--ssl-key-password {{ activemq_tls_keystore_password }}"
   when: activemq_tls_enabled and activemq_tls_keystore_path | length > 0 and activemq_tls_keystore_password | length > 0
-  no_log: "{{ not ansible_check_mode }}"
+  no_log: "{{ activemq_no_log }}"
 
 - name: Enable TLS client authentication for web UI
   ansible.builtin.set_fact:
@@ -165,7 +165,7 @@
     - activemq_tls_mutual_authentication
     - activemq_tls_truststore_path | length > 0
     - activemq_tls_truststore_password | length > 0
-  no_log: "{{ not ansible_check_mode }}"
+  no_log: "{{ activemq_no_log }}"
 
 - name: Create final broker creation options
   ansible.builtin.set_fact:

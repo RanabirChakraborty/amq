@@ -11,7 +11,7 @@
   loop_control:
     loop_var: connector
     label: "{{ connector.name }}"
-  no_log: false
+  no_log: "{{ activemq_no_log }}"
 
 - name: Ensure connectors element exists in broker.xml
   middleware_automation.common.xml:
@@ -36,7 +36,7 @@
       core: urn:activemq:core
     pretty_print: true
   become: "{{ activemq_install_require_privileges_escalation | default(true) }}"
-  no_log: false
+  no_log: "{{ activemq_no_log }}"
   notify:
     - restart amq_broker
 

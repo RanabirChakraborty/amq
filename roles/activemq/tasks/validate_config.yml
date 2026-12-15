@@ -64,7 +64,7 @@
   loop_control:
     loop_var: acceptor
     label: "{{ acceptor.name }}"
-  no_log: "{{ not ansible_check_mode }}"
+  no_log: "{{ activemq_no_log }}"
 
 - name: Validate acceptors
   middleware_automation.common.xml:
@@ -73,7 +73,7 @@
     validate: true
     input_type: xml
   run_once: true
-  no_log: "{{ not ansible_check_mode }}"
+  no_log: "{{ activemq_no_log }}"
   delegate_to: localhost
 
 - name: Create final connector list using generated and declared lists
@@ -88,7 +88,7 @@
   loop_control:
     loop_var: connector
     label: "{{ connector.name }}"
-  no_log: "{{ not ansible_check_mode }}"
+  no_log: "{{ activemq_no_log }}"
 
 - name: Validate connectors
   middleware_automation.common.xml:
@@ -97,7 +97,7 @@
     validate: true
     input_type: xml
   run_once: true
-  no_log: "{{ not ansible_check_mode }}"
+  no_log: "{{ activemq_no_log }}"
   delegate_to: localhost
 
 - name: Create addresses string
@@ -175,6 +175,7 @@
     input_type: xml
   when: activemq_broker_connections | length > 0
   run_once: true
+  no_log: "{{ activemq_no_log }}"
   delegate_to: localhost
 
 - name: Create security settings matches
@@ -214,5 +215,5 @@
     validate: true
     input_type: xml
   run_once: true
-  no_log: false
+  no_log: "{{ activemq_no_log }}"
   delegate_to: localhost

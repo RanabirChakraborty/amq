@@ -30,5 +30,6 @@
       core: urn:activemq:core
     pretty_print: true
   become: "{{ activemq_install_require_privileges_escalation | default(true) }}"
+  no_log: "{{ activemq_no_log }}"
   notify:
     - restart amq_broker with no config refresh

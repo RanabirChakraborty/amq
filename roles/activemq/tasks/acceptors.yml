@@ -6,7 +6,7 @@
   loop_control:
     loop_var: acceptor
     label: "{{ acceptor.name }}"
-  no_log: "{{ not ansible_check_mode }}"
+  no_log: "{{ activemq_no_log }}"
 
 - name: Create acceptor configuration in broker.xml
   middleware_automation.common.xml:
@@ -19,6 +19,6 @@
       core: urn:activemq:core
     pretty_print: true
   become: "{{ activemq_install_require_privileges_escalation | default(true) }}"
-  no_log: "{{ not ansible_check_mode }}"
+  no_log: "{{ activemq_no_log }}"
   notify:
     - restart amq_broker

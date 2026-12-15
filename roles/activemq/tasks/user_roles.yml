@@ -18,7 +18,7 @@
     owner: "{{ activemq_service_user }}"
     group: "{{ activemq_service_group }}"
     mode: '0640'
-  no_log: false
+  no_log: "{{ activemq_no_log }}"
   become: "{{ activemq_install_require_privileges_escalation | default(true) }}"
 
 - name: Set unique role lists

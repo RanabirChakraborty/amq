@@ -86,6 +86,7 @@ Role Defaults
 |`activemq_additional_libs`| List of jars to install in activemq classpath, read from playbook files lookup paths | `[]` |
 |`activemq_mask_password_hashname`| Name of algorithm used for masking password, will be passed to custom codec | `sha1` |
 |`activemq_mask_password_iterations`| Number of iterations for masking password, will be passed to custom codec | `1024` |
+|`activemq_no_log`| Hide task output and diffs of tasks handling credentials (users, TLS, LDAP, connectors, federations, broker connections); set to `false` only for debugging | `True` |
 |`activemq_properties_file`| Properties file to allow updates and additions to the broker configuration after any xml has been parsed | `""` |
 |`activemq_modular_configuration`| Whether or not to enable XInclude modular configuration of broker.xml | `false` |
 |`activemq_console_bind_url`| The value to use in bootstrap.xml for web console binding | `http{{ 's' if activemq_tls_enabled else '' }}://{{ activemq_bind_address }}:{{ activemq_http_port }}` |

@@ -587,6 +587,10 @@ argument_specs:
                 description: "Whether passwords in server configuration need to be masked"
                 default: true
                 type: "bool"
+            activemq_no_log:
+                description: "Hide task output and diffs of tasks handling credentials (users, TLS, LDAP, connectors, federations, broker connections); set to false only for debugging"
+                default: true
+                type: "bool"
             activemq_mask_password_hashname:
                 description: "Name of algorithm used for masking password, will be passed to custom codec class"
                 default: 'sha256'

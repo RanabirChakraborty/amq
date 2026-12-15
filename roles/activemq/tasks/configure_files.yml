@@ -29,6 +29,7 @@
     owner: "{{ activemq_service_user }}"
     group: "{{ activemq_service_group }}"
     mode: '0644'
+  no_log: "{{ activemq_no_log }}"
   notify:
     - restart amq_broker
 
@@ -53,6 +54,7 @@
     value: "{{ activemq_tls_keystore_password }}"
     namespaces:
       b: http://activemq.apache.org/schema
+  no_log: "{{ activemq_no_log }}"
   notify:
     - restart amq_broker
   when: activemq_tls_enabled
